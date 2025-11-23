@@ -1,6 +1,6 @@
 DROP TABLE IF EXISTS user_;
 
-CREATE TABLE User _(
+CREATE TABLE user_ (
     "id" UUID DEFAULT RANDOM_UUID() PRIMARY KEY,
     "first_name" VARCHAR(255),
     "last_name" VARCHAR(255),
