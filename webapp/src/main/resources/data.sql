@@ -12,10 +12,10 @@
 -- );
 
 -- Corrected original INSERT statement:
-INSERT INTO users (first_name, last_name, email) VALUES ('John', 'Woo', 'john.woo@example.com');
+INSERT INTO user_ (first_name, last_name, email) VALUES ('John', 'Woo', 'john.woo@example.com');
 
 -- Additional INSERT statements for 4 more users:
-INSERT INTO users (first_name, last_name, email) VALUES ('Josh', 'Long', 'josh.long@example.com');
-INSERT INTO users (first_name, last_name, email) VALUES ('Jeff', 'Dean', 'jeff.dean@example.com');
-INSERT INTO users (first_name, last_name, email) VALUES ('Alice', 'Smith', 'alice.smith@example.com');
-INSERT INTO users (first_name, last_name, email) VALUES ('Bob', 'Johnson', 'bob.johnson@example.com');
+INSERT INTO user_ (first_name, last_name, email) VALUES ('Josh', 'Long', 'josh.long@example.com');
+INSERT INTO user_ (first_name, last_name, email) VALUES ('Jeff', 'Dean', 'jeff.dean@example.com');
+INSERT INTO user_ (first_name, last_name, email) VALUES ('Alice', 'Smith', 'alice.smith@example.com');
+INSERT INTO user_ (first_name, last_name, email) VALUES ('Bob', 'Johnson', 'bob.johnson@example.com');

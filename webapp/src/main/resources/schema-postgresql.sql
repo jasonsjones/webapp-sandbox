@@ -1,8 +1,6 @@
-CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+DROP TABLE IF EXISTS user_;
 
-DROP TABLE IF EXISTS users;
-
-CREATE TABLE "users" (
+CREATE TABLE user_ (
     "id" UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     "first_name" VARCHAR(255), 
     "last_name" VARCHAR(255), 
