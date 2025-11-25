@@ -10,6 +10,7 @@ import org.mockito.MockitoAnnotations;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.util.Arrays;
@@ -94,6 +95,19 @@ public class UserServiceTest {
 
         // Then
         assertNull(actualUser);
+    }
+
+    @Test
+    public void testDeleteUserById() {
+        // Given
+        UUID userId = UUID.randomUUID();
+
+        // When
+        userService.deleteUserById(userId);
+
+        // Then
+        // Verify that deleteById was called on the repository
+        verify(userRepository).deleteById(userId);
     }
 
     @Test

@@ -29,6 +29,10 @@ public class UserService {
         return userRepository.findById(id).orElse(null);
     }
 
+    public void deleteUserById(UUID id) {
+        userRepository.deleteById(id);
+    }
+
     public long getUserCount() {
         return userRepository.count();
     }
