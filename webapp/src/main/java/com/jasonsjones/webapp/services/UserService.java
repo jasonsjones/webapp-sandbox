@@ -1,5 +1,8 @@
 package com.jasonsjones.webapp.services;
 
+import java.util.List;
+import java.util.UUID;
+
 import org.springframework.stereotype.Service;
 
 import com.jasonsjones.webapp.entities.User;
@@ -18,8 +21,15 @@ public class UserService {
         return userRepository.save(user);
     }
 
+    public List<User> getAllUsers() {
+        return userRepository.findAll();
+    }
+
+    public User getUserById(UUID id) {
+        return userRepository.findById(id).orElse(null);
+    }
+
     public long getUserCount() {
         return userRepository.count();
     }
-    
 }
