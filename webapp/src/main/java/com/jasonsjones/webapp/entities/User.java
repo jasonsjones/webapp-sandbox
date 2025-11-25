@@ -1,8 +1,8 @@
 package com.jasonsjones.webapp.entities;
 
-import java.time.OffsetDateTime;
-import java.util.UUID;
+import org.springframework.data.relational.core.mapping.Table;
 
+@Table("user_")
 public class User extends BaseEntity {
 
     private String firstName;
@@ -10,12 +10,11 @@ public class User extends BaseEntity {
     private String email;
 
     public User() {
-        super(null, null, null);
+        super();
     }
 
-    public User(UUID id, OffsetDateTime createdAt, OffsetDateTime updatedAt,
-                String firstName, String lastName, String email) {
-        super(id, createdAt, updatedAt);
+    public User(String firstName, String lastName, String email) {
+        super();
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;

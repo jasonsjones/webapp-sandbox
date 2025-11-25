@@ -1,8 +1,6 @@
 package com.jasonsjones.webapp.entities;
 
 import org.junit.jupiter.api.Test;
-import java.time.OffsetDateTime;
-import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.*;
 
 class UserTest {
@@ -18,11 +16,7 @@ class UserTest {
 
     @Test
     void allArgsConstructor_setsFields() {
-        UUID id = UUID.randomUUID();
-        OffsetDateTime created = OffsetDateTime.now();
-        OffsetDateTime updated = created.plusMinutes(5);
-
-        User user = new User(id, created, updated, "Jane", "Doe", "jane.doe@example.com");
+        User user = new User("Jane", "Doe", "jane.doe@example.com");
 
         assertEquals("Jane", user.getFirstName());
         assertEquals("Doe", user.getLastName());
@@ -44,18 +38,15 @@ class UserTest {
 
     @Test
     void toString_returnsCorrectFormat() {
-        UUID id = UUID.randomUUID();
-        OffsetDateTime created = OffsetDateTime.now();
-        OffsetDateTime updated = created.plusMinutes(10);
-        User user = new User(id, created, updated, "Ed", "Baldwin", "ed.baldwin@example.com");
+        User user = new User("Ed", "Baldwin", "ed.baldwin@example.com");
 
         String expected = "User{" +
-                "id=" + id +
+                "id=" + user.getId() +
                 ", firstName='Ed'" +
                 ", lastName='Baldwin'" +
                 ", email='ed.baldwin@example.com'" +
-                ", createdAt=" + created +
-                ", updatedAt=" + updated +
+                ", createdAt=" + user.getCreatedAt() +
+                ", updatedAt=" + null +
                 '}';
         assertEquals(expected, user.toString());
     }

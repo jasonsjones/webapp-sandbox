@@ -12,7 +12,11 @@ public abstract class BaseEntity {
     protected OffsetDateTime createdAt;
     protected OffsetDateTime updatedAt;
 
-    public BaseEntity(UUID id, OffsetDateTime createdAt, OffsetDateTime updatedAt) {
+    public BaseEntity() {
+        this(UUID.randomUUID(), OffsetDateTime.now(), null);
+    }
+
+    private BaseEntity(UUID id, OffsetDateTime createdAt, OffsetDateTime updatedAt) {
         this.id = id;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
