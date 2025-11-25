@@ -1,12 +1,18 @@
 package com.jasonsjones.webapp.entities;
 
+import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
 
 @Table("user_")
 public class User extends BaseEntity {
 
+    @Column("first_name")
     private String firstName;
+
+    @Column("last_name")
     private String lastName;
+
+    @Column("email")
     private String email;
 
     public User() {

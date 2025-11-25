@@ -1,0 +1,25 @@
+package com.jasonsjones.webapp.services;
+
+import org.springframework.stereotype.Service;
+
+import com.jasonsjones.webapp.entities.User;
+import com.jasonsjones.webapp.repositories.UserRepository;
+
+@Service
+public class UserService {
+    private final UserRepository userRepository;
+
+    public UserService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
+
+    public User createUser(String firstName, String lastName, String email) {
+        User user = new User(firstName, lastName, email);
+        return userRepository.save(user);
+    }
+
+    public long getUserCount() {
+        return userRepository.count();
+    }
+    
+}

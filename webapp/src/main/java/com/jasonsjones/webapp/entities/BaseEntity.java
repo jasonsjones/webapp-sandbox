@@ -4,19 +4,26 @@ import java.time.OffsetDateTime;
 import java.util.UUID;
 
 import org.springframework.data.annotation.Id;
+import org.springframework.data.domain.Persistable;
+import org.springframework.data.relational.core.mapping.Column;
 
-public abstract class BaseEntity {
+public abstract class BaseEntity implements Persistable<UUID> {
 
     @Id
+    @Column("id")
     protected UUID id;
+
+    @Column("created_at")
     protected OffsetDateTime createdAt;
+
+    @Column("updated_at")
     protected OffsetDateTime updatedAt;
 
     public BaseEntity() {
         this(UUID.randomUUID(), OffsetDateTime.now(), null);
     }
 
-    private BaseEntity(UUID id, OffsetDateTime createdAt, OffsetDateTime updatedAt) {
+    BaseEntity(UUID id, OffsetDateTime createdAt, OffsetDateTime updatedAt) {
         this.id = id;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
@@ -40,5 +47,10 @@ public abstract class BaseEntity {
 
     public void setUpdatedAt(OffsetDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    @Override
+    public boolean isNew() {
+        return this.updatedAt == null;
     }
 }
