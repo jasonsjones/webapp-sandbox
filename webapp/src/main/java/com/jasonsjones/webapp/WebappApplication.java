@@ -32,7 +32,7 @@ public class WebappApplication implements CommandLineRunner {
 	public void run(String... args) throws Exception {
 		log.info("DataSource = " + dataSource);
 
-		User user = userService.createUser("Test", "User", "testuser@example.com");
+		User user = userService.createUser("Ed", "Baldwin", "ed.baldwin@example.com");
 		System.out.println("Created user: " + user);
 		System.out.println("There are now " + userService.getUserCount() + " users in the database.");
 	}

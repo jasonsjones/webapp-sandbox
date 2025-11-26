@@ -6,6 +6,6 @@ CREATE TABLE user_ (
     "last_name" VARCHAR(255), 
     "email" VARCHAR(255),
     "created_at" TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
-    "updated_at" TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    "updated_at" TIMESTAMPTZ,
     CONSTRAINT "email_unique" UNIQUE ("email")
 );
