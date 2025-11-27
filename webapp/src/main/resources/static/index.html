@@ -4,80 +4,8 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Webapp Sandbox (Dark Mode)</title>
-        <style>
-            /* Dark Mode Colors */
-            :root {
-                --background-color: #212529; /* Deep dark gray */
-                --container-color: #2c3034; /* Slightly lighter for the card */
-                --text-color: #f8f9fa; /* Off-white text */
-                --heading-color: #17a2b8; /* A bright, inviting cyan/blue */
-                --secondary-color: #adb5bd; /* Light gray for subtle text */
-                --cta-color: #28a745; /* 'Success' green */
-                --cta-hover-color: #1e7e34;
-            }
-
-            body {
-                margin: 0;
-                padding: 0;
-                font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-                background-color: var(--background-color);
-                color: var(--text-color);
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                min-height: 100vh;
-                text-align: center;
-            }
-
-            .container {
-                max-width: 800px;
-                padding: 40px;
-                background-color: var(--container-color);
-                border-radius: 12px;
-                /* Lighter shadow for dark backgrounds */
-                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-                border: 1px solid #3d4247; /* Subtle border for definition */
-            }
-
-            h1 {
-                color: var(--heading-color);
-                font-size: 2.5em;
-                margin-bottom: 0.5em;
-            }
-
-            h2 {
-                color: var(--secondary-color);
-                font-size: 1.5em;
-                margin-top: 0;
-                margin-bottom: 1.5em;
-            }
-
-            p {
-                line-height: 1.6;
-                margin-bottom: 20px;
-            }
-
-            .cta-button {
-                display: inline-block;
-                padding: 10px 20px;
-                background-color: var(--cta-color);
-                color: white;
-                text-decoration: none;
-                border-radius: 6px;
-                font-weight: bold;
-                transition: background-color 0.3s ease;
-            }
-
-            .cta-button:hover {
-                background-color: var(--cta-hover-color);
-            }
-
-            .footer {
-                margin-top: 30px;
-                font-size: 0.85em;
-                color: #6c757d; /* Slightly darker gray for the footer */
-            }
-        </style>
+        <link rel="stylesheet" href="styles.css" />
+        <script src="main.js" defer></script>
     </head>
     <body>
         <div class="container">
@@ -99,6 +27,7 @@
 
             <a href="#" class="cta-button">Explore Features (Coming Soon!)</a>
 
+            <web-app></web-app>
             <div class="footer">
                 <p>Ready to code. Happy Learning!</p>
             </div>
