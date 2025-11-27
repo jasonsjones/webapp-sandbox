@@ -71,3 +71,81 @@ p {
     font-size: 0.85em;
     color: #6c757d; /* Slightly darker gray for the footer */
 }
+
+/* Form Styles */
+.form-container {
+    max-width: 500px;
+    margin: 40px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid #3d4247;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--heading-color);
+    font-weight: 500;
+    font-size: 0.95em;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #3d4247;
+    border-radius: 6px;
+    background-color: #1a1d21;
+    color: var(--text-color);
+    font-size: 1em;
+    font-family: var(--font-family);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--heading-color);
+    box-shadow: 0 0 8px rgba(23, 162, 184, 0.3);
+}
+
+.form-group input::placeholder {
+    color: #6c757d;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--cta-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1em;
+    font-weight: bold;
+    font-family: var(--font-family);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.submit-button:hover {
+    background-color: var(--cta-hover-color);
+}
+
+.submit-button:active {
+    transform: scale(0.98);
+}
+
+.success-message {
+    display: none;
+    margin-top: 15px;
+    padding: 12px;
+    background-color: rgba(40, 167, 69, 0.2);
+    border: 1px solid var(--cta-color);
+    border-radius: 6px;
+    color: #a3e4b5;
+    text-align: center;
+    font-weight: 500;
+}
