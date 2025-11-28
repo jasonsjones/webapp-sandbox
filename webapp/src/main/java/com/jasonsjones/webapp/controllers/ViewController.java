@@ -10,4 +10,9 @@ public class ViewController {
     public String index() {
         return "pages/index";
     }
+
+    @GetMapping("/about")
+    public String about() {
+        return "pages/about";
+    }
 }

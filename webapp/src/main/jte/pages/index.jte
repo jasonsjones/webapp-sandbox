@@ -26,6 +26,7 @@
             </p>
 
             <a href="#" class="cta-button">Explore Features (Coming Soon!)</a>
+            <a href="/about" class="cta-button">Learn more</a>
 
             <div id="createUserForm" class="form-container">
                 <h2>Register User</h2>
