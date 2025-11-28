@@ -32,5 +32,8 @@ build/
 ### VS Code ###
 .vscode/
 
-#db data
+### db data ###
 data/
+
+### JTE generated files ###
+jte-classes/
