@@ -1,3 +1,4 @@
+DROP TABLE IF EXISTS authentication_;
 DROP TABLE IF EXISTS user_;
 
 CREATE TABLE user_ (
@@ -8,4 +9,13 @@ CREATE TABLE user_ (
     "created_at" TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMPTZ,
     CONSTRAINT "email_unique" UNIQUE ("email")
+);
+
+CREATE TABLE authentication_ (
+    "id" UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    "user_id" UUID NOT NULL,
+    "password_hash" VARCHAR(255) NOT NULL,
+    "created_at" TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    "updated_at" TIMESTAMPTZ,
+    CONSTRAINT "fk_authentication_user" FOREIGN KEY ("user_id") REFERENCES user_ ("id") ON DELETE CASCADE
 );
