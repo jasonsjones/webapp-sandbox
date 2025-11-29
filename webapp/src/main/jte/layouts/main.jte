@@ -15,22 +15,24 @@
         <script src="main.js" defer></script>
     </head>
     <body>
+        <header>
+            <nav class="nav-bar">
+                <div>
+                    <a href="/" class="nav-bar-brand">WebApp</a>
+                </div>
+                <div class="nav-bar-content">
+                    <ul class="nav-bar-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/about">About</a></li>
+                    </ul>
+                    <div class="nav-bar-right">
+                        <a href="/" class="cta-button">Sign Up</a>
+                        <a href="/" class="cta-button">Login</a>
+                    </div>
+                </div>
+            </nav>
+        </header>
         <div class="container">
-            <h1>Hello from **webapp-sandbox**! 🌟</h1>
-            <h2>A Spring Boot Learning Project</h2>
-
-            <p>
-                This simple index page confirms that your Spring Boot
-                application is successfully serving **static content**. It's the
-                first step in your journey of developing a robust web
-                application.
-            </p>
-
-            <p>
-                Use this space to start building your features, experiment with
-                REST controllers, integrate databases, and practice your
-                full-stack development skills.
-            </p>
             ${content}
         </div>
     </body>
