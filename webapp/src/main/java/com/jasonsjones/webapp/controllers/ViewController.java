@@ -17,7 +17,7 @@ public class ViewController {
 
     @GetMapping("/about")
     public String about(Model model) {
-        Page page = new Page("About WebApp", "This is the about page of the WebApp.");
+        Page page = new Page("About WebApp", "The about page of a Spring Boot webapp.");
         model.addAttribute("page", page);
         return "pages/about";
     }

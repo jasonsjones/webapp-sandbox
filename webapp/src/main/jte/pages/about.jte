@@ -3,6 +3,7 @@
 
 @template.layouts.main(
     title = page.title(),
+    description = page.description(),
     content = @`
     <div>
         <h2>About This Web Application</h2>
