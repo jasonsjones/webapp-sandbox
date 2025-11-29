@@ -11,7 +11,9 @@ import com.jasonsjones.webapp.views.Page;
 public class ViewController {
 
     @GetMapping("/")
-    public String index() {
+    public String index(Model model) {
+        Page page = new Page("WebApp Sandbox", "The home page of a Spring Boot webapp.");
+        model.addAttribute("page", page);
         return "pages/index";
     }
 
