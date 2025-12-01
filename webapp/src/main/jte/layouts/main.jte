@@ -15,6 +15,7 @@
         <script src="main.js" defer></script>
         <script src="components/sandbox-banner.js" defer></script>
         <script src="components/sandbox-navbar.js" defer></script>
+        <script src="components/sandbox-create-user-form.js" defer></script>
     </head>
     <body>
         <header>
