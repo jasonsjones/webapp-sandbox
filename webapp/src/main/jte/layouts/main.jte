@@ -14,27 +14,14 @@
         <link rel="stylesheet" href="styles.css" />
         <script src="main.js" defer></script>
         <script src="components/sandbox-banner.js" defer></script>
+        <script src="components/sandbox-navbar.js" defer></script>
     </head>
     <body>
         <header>
-            <nav class="nav-bar">
-                <div>
-                    <a href="/" class="nav-bar-brand">WebApp</a>
-                </div>
-                <div class="nav-bar-content">
-                    <ul class="nav-bar-links">
-                        <li><a href="/">Home</a></li>
-                        <li><a href="/about">About</a></li>
-                    </ul>
-                    <div class="nav-bar-right">
-                        <a href="/" class="primary-button">Sign Up</a>
-                        <a href="/" class="primary-button">Login</a>
-                    </div>
-                </div>
-            </nav>
+            <sandbox-navbar></sandbox-navbar>
         </header>
-        <div class="container">
+        <main class="container">
             ${content}
-        </div>
+        </main>
     </body>
 </html>

@@ -8,6 +8,7 @@
     --secondary-color: #adb5bd; /* Light gray for subtle text */
     --cta-color: #28a745; /* 'Success' green */
     --cta-hover-color: #1e7e34;
+    --navbar-border-color: #3d4247; /* Darker gray for borders */
 }
 
 @view-transition {
@@ -20,54 +21,6 @@ body {
     font-family: var(--font-family);
     background-color: var(--background-color);
     color: var(--text-color);
-}
-
-.nav-bar {
-    display: flex;
-    align-items: center;
-    gap: 4rem;
-    padding: 1rem 2rem;
-    background-color: var(--container-color);
-    border-bottom: 1px solid #3d4247;
-}
-
-.nav-bar-brand {
-    font-size: 1.75rem;
-    font-weight: bold;
-    color: var(--heading-color);
-    text-decoration: none;
-}
-
-.nav-bar-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-    flex-grow: 1;
-}
-
-.nav-bar-links {
-    display: flex;
-    font-size: 1.25rem;
-    gap: 1.5rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.nav-bar-links a {
-    color: var(--text-color);
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-.nav-bar-links a:hover {
-    color: var(--heading-color);
-}
-
-.nav-bar-right {
-    display: flex;
-    gap: 1.25rem;
 }
 
 .container {

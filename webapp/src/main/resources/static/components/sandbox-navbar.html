@@ -1,0 +1,80 @@
+<style>
+    .nav-bar {
+        display: flex;
+        align-items: center;
+        gap: 4rem;
+        padding: 1rem 2rem;
+        background-color: var(--container-color);
+        border-bottom: 1px solid var(--navbar-border-color);
+    }
+
+    .nav-bar-brand {
+        font-size: 1.75rem;
+        font-weight: bold;
+        color: var(--heading-color);
+        text-decoration: none;
+    }
+
+    .nav-bar-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        flex-grow: 1;
+    }
+
+    .nav-bar-links {
+        display: flex;
+        font-size: 1.25rem;
+        gap: 1.5rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .nav-bar-links a {
+        color: var(--text-color);
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .nav-bar-links a:hover {
+        color: var(--heading-color);
+    }
+
+    .nav-bar-right {
+        display: flex;
+        gap: 1.25rem;
+    }
+
+    .primary-button {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: var(--cta-color);
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+    }
+
+    .primary-button:hover {
+        background-color: var(--cta-hover-color);
+    }
+</style>
+
+<nav class="nav-bar">
+    <div>
+        <a href="/" class="nav-bar-brand">WebApp</a>
+    </div>
+    <div class="nav-bar-content">
+        <ul class="nav-bar-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+        </ul>
+        <div class="nav-bar-right">
+            <a href="/" class="primary-button">Sign Up</a>
+            <a href="/" class="primary-button">Login</a>
+        </div>
+    </div>
+</nav>
