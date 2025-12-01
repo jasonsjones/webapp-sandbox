@@ -5,22 +5,9 @@
     title = page.title(),
     description = page.description(),
     content = @`
-            <h1>Hello from WebApp Sandbox! 🌟</h1>
-            <h2>A Spring Boot Learning Project</h2>
-
-            <p>
-                This simple index page confirms that your Spring Boot
-                application is successfully serving **static content**. It's the
-                first step in your journey of developing a robust web
-                application.
-            </p>
-
-            <p>
-                Use this space to start building your features, experiment with
-                REST controllers, integrate databases, and practice your
-                full-stack development skills.
-            </p>
-            <a href="#" class="cta-button">Explore Features (Coming Soon!)</a>
+            <sandbox-banner>
+                <p>This is slotted content from the index page.</p>
+            </sandbox-banner>
 
             <div id="createUserForm" class="form-container">
                 <h2>Register User</h2>
@@ -55,47 +42,9 @@
                     Register successful!
                 </div>
             </div>
-
             <web-app></web-app>
             <div class="footer">
                 <p>Ready to code. Happy Learning!</p>
             </div>
         </div>
-        <script>
-            document
-                .getElementById("userForm")
-                .addEventListener("submit", function (event) {
-                    event.preventDefault();
-
-                    const successMessage =
-                        document.getElementById("successMessage");
-                    successMessage.style.display = "none";
-
-                    const formData = {
-                        firstName: document.getElementById("firstName").value,
-                        lastName: document.getElementById("lastName").value,
-                        email: document.getElementById("email").value,
-                    };
-
-                    fetch("/api/v1/users", {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json",
-                        },
-                        body: JSON.stringify(formData),
-                    })
-                        .then((response) => {
-                            if (response.status === 201) {
-                                successMessage.style.display = "block";
-                                document.getElementById("userForm").reset();
-                            } else {
-                                // Handle other statuses/errors if needed
-                                console.error("Error creating user:", response);
-                            }
-                        })
-                        .catch((error) => {
-                            console.error("Error:", error);
-                        });
-                });
-        </script>
 `)

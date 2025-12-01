@@ -13,6 +13,7 @@
         <title>${title}</title>
         <link rel="stylesheet" href="styles.css" />
         <script src="main.js" defer></script>
+        <script src="components/sandbox-banner.js" defer></script>
     </head>
     <body>
         <header>
@@ -26,8 +27,8 @@
                         <li><a href="/about">About</a></li>
                     </ul>
                     <div class="nav-bar-right">
-                        <a href="/" class="cta-button">Sign Up</a>
-                        <a href="/" class="cta-button">Login</a>
+                        <a href="/" class="primary-button">Sign Up</a>
+                        <a href="/" class="primary-button">Login</a>
                     </div>
                 </div>
             </nav>
