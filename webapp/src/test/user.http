@@ -1,0 +1,24 @@
+@baseUrl = http://localhost:8080
+
+POST {{baseUrl}}/api/v1/users
+Content-Type: application/json
+
+{
+    "firstName": "Oliver",
+    "lastName": "Queen",
+    "email": "ollie@qc.com"
+}
+
+###
+
+# @name getAllUsers
+GET {{baseUrl}}/api/v1/users
+Accept: application/json
+
+@userId = {{getAllUsers.response.body.$[0].id}}
+
+###
+
+# @name getUserById
+GET {{baseUrl}}/api/v1/users/{{userId}}
+Accept: application/json
