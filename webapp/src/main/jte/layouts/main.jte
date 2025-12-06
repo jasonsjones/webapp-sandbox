@@ -22,6 +22,7 @@
             <sandbox-navbar></sandbox-navbar>
         </header>
         <main class="container">
+            <sandbox-banner> </sandbox-banner>
             ${content}
         </main>
     </body>
