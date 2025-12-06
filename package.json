@@ -1,0 +1,17 @@
+{
+    "name": "webapp-sandbox",
+    "version": "1.0.0",
+    "description": "A personal project to explore a Spring Boot full stack webapp",
+    "main": "index.js",
+    "scripts": {
+        "dev": "FORCE_COLOR=1 concurrently --names \"Client,WebApp\" -c auto \"npm:dev:client\" \"npm:dev:server\"",
+        "dev:client": "npm run dev --prefix client",
+        "dev:server": "cd webapp && ./mvnw spring-boot:run"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "devDependencies": {
+        "concurrently": "9.2.1"
+    }
+}
