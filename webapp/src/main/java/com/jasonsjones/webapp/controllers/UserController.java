@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.jasonsjones.webapp.services.UserService;
+import com.jasonsjones.webapp.services.AuthenticationInfoService;
 import com.jasonsjones.webapp.entities.User;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -22,16 +23,20 @@ import org.springframework.web.bind.annotation.RequestBody;
 public class UserController {
 
     private final UserService userService;
+    private final AuthenticationInfoService authenticationInfoService;
 
-    public UserController(UserService userService) {
+    public UserController(UserService userService, AuthenticationInfoService authenticationInfoService) {
         this.userService = userService;
+        this.authenticationInfoService = authenticationInfoService;
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public User createNewUser(@RequestBody User entity) {
-        System.out.println("Received new user data:\n " + entity);
-        return entity;
+    public User createNewUser(@RequestBody User user) {
+        var newUser = this.userService.createUser(user.getFirstName(), user.getLastName(), user.getEmail());
+        var authInfo = this.authenticationInfoService.addAuthInfo(newUser.getId(), null);
+        newUser.setAuthenticationInfo(authInfo);
+        return newUser;
     }
     
     @GetMapping

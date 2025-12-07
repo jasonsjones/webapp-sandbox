@@ -1,21 +1,46 @@
 --
 -- SQL file to seed 5 users into the 'users' table.
 --
--- Ensure the 'users' table exists with 'first_name', 'last_name', and 'email' columns.
--- Example table creation (if needed):
--- CREATE TABLE users (
---    id INT AUTO_INCREMENT PRIMARY KEY,
---    first_name VARCHAR(255) NOT NULL,
---    last_name VARCHAR(255) NOT NULL,
---    email VARCHAR(255) UNIQUE NOT NULL,
---    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
--- );
 
--- Corrected original INSERT statement:
+-- 1. Insert John Woo
 INSERT INTO user_ (first_name, last_name, email) VALUES ('John', 'Woo', 'john.woo@example.com');
 
--- Additional INSERT statements for 4 more users:
+-- Retrieve John Woo's ID and insert authentication info
+INSERT INTO authentication_info (user_id, password_hash)
+SELECT id, 'seed-default-password' FROM user_ WHERE email = 'john.woo@example.com';
+
+---
+
+-- 2. Insert Josh Long
 INSERT INTO user_ (first_name, last_name, email) VALUES ('Josh', 'Long', 'josh.long@example.com');
+
+-- Retrieve Josh Long's ID and insert authentication info
+INSERT INTO authentication_info (user_id, password_hash)
+SELECT id, 'seed-default-password' FROM user_ WHERE email = 'josh.long@example.com';
+
+---
+
+-- 3. Insert Jeff Dean
 INSERT INTO user_ (first_name, last_name, email) VALUES ('Jeff', 'Dean', 'jeff.dean@example.com');
+
+-- Retrieve Jeff Dean's ID and insert authentication info
+INSERT INTO authentication_info (user_id, password_hash)
+SELECT id, 'seed-default-password' FROM user_ WHERE email = 'jeff.dean@example.com';
+
+---
+
+-- 4. Insert Alice Smith
 INSERT INTO user_ (first_name, last_name, email) VALUES ('Alice', 'Smith', 'alice.smith@example.com');
+
+-- Retrieve Alice Smith's ID and insert authentication info
+INSERT INTO authentication_info (user_id, password_hash)
+SELECT id, 'seed-default-password' FROM user_ WHERE email = 'alice.smith@example.com';
+
+---
+
+-- 5. Insert Bob Johnson
 INSERT INTO user_ (first_name, last_name, email) VALUES ('Bob', 'Johnson', 'bob.johnson@example.com');
+
+-- Retrieve Bob Johnson's ID and insert authentication info
+INSERT INTO authentication_info (user_id, password_hash)
+SELECT id, 'seed-default-password' FROM user_ WHERE email = 'bob.johnson@example.com';

@@ -1,4 +1,4 @@
-DROP TABLE IF EXISTS authentication_;
+DROP TABLE IF EXISTS authentication_info;
 DROP TABLE IF EXISTS user_;
 
 CREATE TABLE user_ (
@@ -11,7 +11,7 @@ CREATE TABLE user_ (
     CONSTRAINT "email_unique" UNIQUE ("email")
 );
 
-CREATE TABLE authentication_ (
+CREATE TABLE authentication_info (
     "id" UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     "user_id" UUID NOT NULL,
     "password_hash" VARCHAR(255) NOT NULL,
