@@ -36,8 +36,7 @@ public class WebappApplication implements CommandLineRunner {
 		log.info("DataSource = " + dataSource);
 
 		User user = userService.createUser("Ed", "Baldwin", "ed.baldwin@example.com");
-		var authInfo = authenticationInfoService.addAuthInfo(user.getId(), null);
-		user.setAuthenticationInfo(authInfo);
+		authenticationInfoService.addAuthInfo(user.getId(), null);
 
 		System.out.println("Created user: " + user);
 		System.out.println("There are now " + userService.getUserCount() + " users in the database.");
