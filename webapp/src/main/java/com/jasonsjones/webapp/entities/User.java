@@ -1,6 +1,7 @@
 package com.jasonsjones.webapp.entities;
 
 import org.springframework.data.relational.core.mapping.Column;
+import org.springframework.data.relational.core.mapping.MappedCollection;
 import org.springframework.data.relational.core.mapping.Table;
 
 @Table("user_")
@@ -14,6 +15,9 @@ public class User extends BaseEntity {
 
     @Column("email")
     private String email;
+
+    @MappedCollection(idColumn = "user_id")
+    private AuthenticationInfo authenticationInfo;
 
     public User() {
         super();
@@ -50,9 +54,17 @@ public class User extends BaseEntity {
         this.lastName = lastName;   
     }
 
+    public AuthenticationInfo getAuthenticationInfo() {
+        return authenticationInfo;
+    }
+
+    public void setAuthenticationInfo(AuthenticationInfo authenticationInfo) {
+        this.authenticationInfo = authenticationInfo;
+    }
+
     @Override
     public String toString() {
-        return String.format("User{id=%s, firstName='%s', lastName='%s', email='%s', createdAt=%s, updatedAt=%s}",
-                id, firstName, lastName, email, createdAt, updatedAt);
+        return String.format("User{id=%s, firstName='%s', lastName='%s', email='%s', authenticationInfo=%s, createdAt=%s, updatedAt=%s}",
+                id, firstName, lastName, email, authenticationInfo, createdAt, updatedAt);
     }
 }

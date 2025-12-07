@@ -45,6 +45,7 @@ class UserTest {
                 ", firstName='Ed'" +
                 ", lastName='Baldwin'" +
                 ", email='ed.baldwin@example.com'" +
+                ", authenticationInfo=null" +
                 ", createdAt=" + user.getCreatedAt() +
                 ", updatedAt=" + null +
                 '}';
