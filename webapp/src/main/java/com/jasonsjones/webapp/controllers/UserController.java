@@ -34,8 +34,7 @@ public class UserController {
     @ResponseStatus(HttpStatus.CREATED)
     public User createNewUser(@RequestBody User user) {
         var newUser = this.userService.createUser(user.getFirstName(), user.getLastName(), user.getEmail());
-        var authInfo = this.authenticationInfoService.addAuthInfo(newUser.getId(), null);
-        newUser.setAuthenticationInfo(authInfo);
+        this.authenticationInfoService.addAuthInfo(newUser.getId(), null);
         return newUser;
     }
     
