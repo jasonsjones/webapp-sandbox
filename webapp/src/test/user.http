@@ -1,17 +1,5 @@
 @baseUrl = http://localhost:8080
 
-POST {{baseUrl}}/api/v1/users/register
-Content-Type: application/json
-
-{
-    "firstName": "Oliver",
-    "lastName": "Queen",
-    "email": "ollie@qc.com",
-    "password": "arrow123"
-}
-
-###
-
 # @name getAllUsers
 GET {{baseUrl}}/api/v1/users
 Accept: application/json

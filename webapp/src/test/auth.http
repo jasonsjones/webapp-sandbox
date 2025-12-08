@@ -1,0 +1,21 @@
+@baseUrl = http://localhost:8080
+
+POST {{baseUrl}}/api/v1/auth/register
+Content-Type: application/json
+
+{
+    "firstName": "Oliver",
+    "lastName": "Queen",
+    "email": "ollie@qc.com",
+    "password": "arrow123"
+}
+
+###
+
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+    "email": "ollie@qc.com",
+    "password": "arrow123"
+}
