@@ -27,4 +27,12 @@ public class AuthenticationInfoService {
         AuthenticationInfo authInfo = new AuthenticationInfo(userId, hashedPassword);
         return authenticationInfoRepository.save(authInfo);
     }
+
+    public boolean verifyPassword(UUID userId, String rawPassword) {
+        AuthenticationInfo authInfo = authenticationInfoRepository.findByUserId(userId);
+        if (authInfo == null) {
+            return false;
+        }
+        return passwordEncoder.matches(rawPassword, authInfo.getPasswordHash());
+    }
 }

@@ -1,0 +1,107 @@
+<template id="sandbox-login-form">
+    <style>
+        /* Component-specific styles */
+        :host {
+            display: block;
+        }
+
+        .form-container {
+            max-width: 500px;
+            margin: 40px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid #3d4247;
+        }
+
+        h2 {
+            color: #adb5bd;
+            font-size: 1.5rem;
+            margin-top: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #17a2b8;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #3d4247;
+            border-radius: 6px;
+            background-color: #1a1d21;
+            color: #f8f9fa;
+            font-size: 1rem;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #17a2b8;
+            box-shadow: 0 0 8px rgba(23, 162, 184, 0.3);
+        }
+
+        .form-group input::placeholder {
+            color: #6c757d;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-button:hover {
+            background-color: #1e7e34;
+        }
+
+        .submit-button:active {
+            transform: scale(0.98);
+        }
+
+        .success-message {
+            display: none;
+            margin-top: 15px;
+            padding: 12px;
+            background-color: rgba(40, 167, 69, 0.2);
+            border: 1px solid #28a745;
+            border-radius: 6px;
+            color: #a3e4b5;
+            text-align: center;
+            font-weight: 500;
+        }
+    </style>
+    <div class="form-container">
+        <h2>Login to Account</h2>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required />
+            </div>
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required />
+            </div>
+            <button type="submit" class="submit-button">Login</button>
+        </form>
+        <div id="successMessage" class="success-message">Login successful!</div>
+    </div>
+</template>

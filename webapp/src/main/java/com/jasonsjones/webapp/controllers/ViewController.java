@@ -30,4 +30,11 @@ public class ViewController {
         model.addAttribute("page", page);
         return "pages/register-user";
     }
+
+    @GetMapping("/login")
+    public String login(Model model) {
+        Page page = new Page("Login", "Login to your account.");
+        model.addAttribute("page", page);
+        return "pages/login";
+    }
 }
