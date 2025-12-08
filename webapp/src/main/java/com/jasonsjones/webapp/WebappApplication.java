@@ -34,11 +34,23 @@ public class WebappApplication implements CommandLineRunner {
 	@Override
 	public void run(String... args) throws Exception {
 		log.info("DataSource = " + dataSource);
+		log.info("Seeding database with new users.");
 
-		User user = userService.createUser("Ed", "Baldwin", "ed.baldwin@example.com");
-		authenticationInfoService.addAuthInfo(user.getId(), "secretPassword");
+		User user1 = userService.createUser("John", "Woo", "john.woo@example.com");
+		authenticationInfoService.addAuthInfo(user1.getId(), "seed-default-password");
 
-		System.out.println("Created user: " + user);
-		System.out.println("There are now " + userService.getUserCount() + " users in the database.");
+		User user2 = userService.createUser("Josh", "Long", "josh.long@example.com");
+		authenticationInfoService.addAuthInfo(user2.getId(), "seed-default-password");
+
+		User user3 = userService.createUser("Jeff", "Dean", "jeff.dean@example.com");
+		authenticationInfoService.addAuthInfo(user3.getId(), "seed-default-password");
+
+		User user4 = userService.createUser("Alice", "Smith", "alice.smith@example.com");
+		authenticationInfoService.addAuthInfo(user4.getId(), "seed-default-password");
+
+		User user5 = userService.createUser("Bob", "Johnson", "bob.johnson@example.com");
+		authenticationInfoService.addAuthInfo(user5.getId(), "seed-default-password");
+
+		log.info("There are now " + userService.getUserCount() + " users in the database.");
 	}
 }
