@@ -41,9 +41,10 @@ class SandboxCreateUserForm extends HTMLElement {
             firstName: this.shadowRoot.getElementById("firstName").value,
             lastName: this.shadowRoot.getElementById("lastName").value,
             email: this.shadowRoot.getElementById("email").value,
+            password: this.shadowRoot.getElementById("password").value,
         };
 
-        fetch("/api/v1/users", {
+        fetch("/api/v1/users/register", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
