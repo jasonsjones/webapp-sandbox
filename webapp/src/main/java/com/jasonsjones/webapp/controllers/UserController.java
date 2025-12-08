@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.jasonsjones.webapp.services.UserService;
 import com.jasonsjones.webapp.services.AuthenticationInfoService;
 import com.jasonsjones.webapp.entities.User;
+import com.jasonsjones.webapp.entities.dto.RegisterUserDto;
+
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
@@ -30,11 +32,11 @@ public class UserController {
         this.authenticationInfoService = authenticationInfoService;
     }
 
-    @PostMapping
+    @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
-    public User createNewUser(@RequestBody User user) {
-        var newUser = this.userService.createUser(user.getFirstName(), user.getLastName(), user.getEmail());
-        this.authenticationInfoService.addAuthInfo(newUser.getId(), null);
+    public User registerNewUser(@RequestBody RegisterUserDto dto) {
+        var newUser = this.userService.createUser(dto.getFirstName(), dto.getLastName(), dto.getEmail());
+        this.authenticationInfoService.addAuthInfo(newUser.getId(), dto.getPassword());
         return newUser;
     }
     
