@@ -12,32 +12,16 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.jasonsjones.webapp.services.UserService;
-import com.jasonsjones.webapp.services.AuthenticationInfoService;
 import com.jasonsjones.webapp.entities.User;
-import com.jasonsjones.webapp.entities.dto.RegisterUserDto;
-
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-
 
 @RestController
 @RequestMapping("/api/v1/users")
 public class UserController {
 
     private final UserService userService;
-    private final AuthenticationInfoService authenticationInfoService;
 
-    public UserController(UserService userService, AuthenticationInfoService authenticationInfoService) {
+    public UserController(UserService userService) {
         this.userService = userService;
-        this.authenticationInfoService = authenticationInfoService;
-    }
-
-    @PostMapping("/register")
-    @ResponseStatus(HttpStatus.CREATED)
-    public User registerNewUser(@RequestBody RegisterUserDto dto) {
-        var newUser = this.userService.createUser(dto.getFirstName(), dto.getLastName(), dto.getEmail());
-        this.authenticationInfoService.addAuthInfo(newUser.getId(), dto.getPassword());
-        return newUser;
     }
     
     @GetMapping
@@ -55,5 +39,4 @@ public class UserController {
     public void deleteUser(@PathVariable UUID userId) {
         this.userService.deleteUserById(userId);
     }
-    
 }
