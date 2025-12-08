@@ -8,6 +8,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.UUID;
 
@@ -20,6 +21,9 @@ public class AuthenticationInfoServiceTest {
 
     @Mock
     private AuthenticationInfoRepository authenticationInfoRepository;
+
+    @Mock
+    private PasswordEncoder passwordEncoder;
 
     @InjectMocks
     private AuthenticationInfoService authenticationInfoService;
@@ -34,8 +38,10 @@ public class AuthenticationInfoServiceTest {
         // Given
         UUID userId = UUID.randomUUID();
         String password = "password";
-        AuthenticationInfo authInfoToSave = new AuthenticationInfo(userId, password);
+        String hashedPassword = "hashedPassword";
+        AuthenticationInfo authInfoToSave = new AuthenticationInfo(userId, hashedPassword);
 
+        when(passwordEncoder.encode(password)).thenReturn(hashedPassword);
         when(authenticationInfoRepository.save(any(AuthenticationInfo.class))).thenReturn(authInfoToSave);
 
         // When
@@ -56,8 +62,10 @@ public class AuthenticationInfoServiceTest {
         // Given
         UUID userId = UUID.randomUUID();
         String defaultPassword = "ChangeMe";
-        AuthenticationInfo authInfoToSave = new AuthenticationInfo(userId, defaultPassword);
+        String hashedPassword = "hashedDefaultPassword";
+        AuthenticationInfo authInfoToSave = new AuthenticationInfo(userId, hashedPassword);
 
+        when(passwordEncoder.encode(defaultPassword)).thenReturn(hashedPassword);
         when(authenticationInfoRepository.save(any(AuthenticationInfo.class))).thenReturn(authInfoToSave);
 
         // When
