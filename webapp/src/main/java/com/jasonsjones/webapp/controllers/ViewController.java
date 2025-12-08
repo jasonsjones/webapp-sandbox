@@ -23,4 +23,11 @@ public class ViewController {
         model.addAttribute("page", page);
         return "pages/about";
     }
+
+    @GetMapping("/register")
+    public String register(Model model) {
+        Page page = new Page("Register User", "Register a new user account.");
+        model.addAttribute("page", page);
+        return "pages/register-user";
+    }
 }
