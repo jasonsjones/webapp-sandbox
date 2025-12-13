@@ -37,7 +37,9 @@ class SandboxLoginForm extends HTMLElement {
             if (response.ok) {
                 successMessage.style.display = "block";
                 this.form.reset();
-                // window.location.href = '/';
+                setTimeout(() => {
+                    window.location.href = "/";
+                }, 2000);
             } else {
                 // Handle login failure
                 console.error("Login failed");
